@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>اختبار حلق أيها النسر حلق - الاختبار الشامل</title>
+    <link rel="stylesheet" href="../style1.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- صفحة البداية -->
+        <div id="start-screen" class="screen active">
+            <header class="exam-header">
+                <h1>🦅 اختبار حلق أيها النسر حلق ✨</h1>
+                <p class="exam-subtitle">اختبار شامل - مدة الاختبار: 40 دقيقة</p>
+            </header>
+
+            <div class="start-content">
+                <div class="exam-info">
+                    <h3>تعليمات الاختبار:</h3>
+                    <ul>
+                        <li>مدة الاختبار: 40 دقيقة</li>
+                        <li>عدد الأسئلة: 12 سؤال متنوع</li>
+                        <li>يمكنك الانتقال بين الأسئلة بحرية</li>
+                        <li>تأكد من الإجابة على جميع الأسئلة قبل التسليم</li>
+                        <li>سيتم حفظ إجاباتك تلقائياً</li>
+                    </ul>
+
+                    <button id="start-exam-btn" class="btn btn-primary">ابدأ الاختبار</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة الاختبار مع القصة والأسئلة -->
+        <div id="exam-screen" class="screen">
+            <div class="exam-header-bar">
+                <div class="timer-section">
+                    <span class="timer-label">الوقت المتبقي:</span>
+                    <span id="timer" class="timer">40:00</span>
+                </div>
+                <div class="exam-actions">
+                    <a href="../story/حلق أيها النسر حلق .pdf" target="_blank" class="btn btn-info">📖 اقرأ النص كاملاً</a>
+                    <button id="submit-exam-btn" class="btn btn-warning">تسليم الاختبار</button>
+                </div>
+            </div>
+
+            <!-- القصة -->
+            <div class="story-section">
+                <h2>📖 اقرأ القصة ثم أجب على الأسئلة</h2>
+                <div class="story-content">
+                    <h3>🦅 حلق أيها النسر حلق</h3>
+                    <div class="story-download">
+                        <div class="download-info">
+                            <p class="download-description">
+                                لقراءة القصة، اضغط على الرابط أدناه
+                            </p>
+                            <div class="download-buttons">
+                                <a href="../story/حلق أيها النسر حلق .pdf" target="_blank" class="btn btn-primary story-link">
+                                    اقرأ القصة كاملة
+                                </a>
+                            </div>
+                        </div>
+                        <div class="story-preview">
+                            <h4>معاينة سريعة:</h4>
+                            <p class="preview-text">
+                                "خَرَجَ مُزَارِعٌ فِي يَوْمٍ مِنَ الْأَيامِ لِيَبْحَثَ عَنْ عِجْلٍ مَفْقُودٍ..."
+                            </p>
+                            <p class="preview-note">
+                                <em>اضغط على الرابط أعلاه لقراءة القصة كاملة</em>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>          
+  <!-- الأسئلة -->
+            <div class="questions-section">
+                <div class="question-navigation">
+                    <h4>الانتقال السريع للأسئلة:</h4>
+                    <div id="question-nav" class="nav-buttons"></div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <span id="question-number" class="question-num">السؤال 1 من 12</span>
+                        <span id="question-status" class="question-status">غير مجاب</span>
+                    </div>
+
+                    <div id="question-content" class="question-content">
+                        <!-- سيتم ملء المحتوى ديناميكياً -->
+                    </div>
+
+                    <div class="question-actions">
+                        <button id="prev-btn" class="btn btn-secondary">السابق</button>
+                        <button id="next-btn" class="btn btn-primary">التالي</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة تأكيد التسليم -->
+        <div id="confirm-screen" class="screen">
+            <div class="confirm-content">
+                <h2>⚠️ تأكيد تسليم الاختبار</h2>
+                <p>هل أنت متأكد من أنك تريد تسليم الاختبار؟</p>
+                <div class="exam-summary">
+                    <p><strong>الأسئلة المجابة:</strong> <span id="answered-count">0</span> من 12</p>
+                    <p><strong>الوقت المتبقي:</strong> <span id="remaining-time">00:00</span></p>
+                </div>
+                <div class="confirm-actions">
+                    <button id="cancel-submit" class="btn btn-secondary">إلغاء</button>
+                    <button id="confirm-submit" class="btn btn-danger">تأكيد التسليم</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة النتائج -->
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <div class="result-header">
+                    <h2>📊 نتائج الاختبار</h2>
+                    <a href="../index.html" class="home-icon" title="العودة للصفحة الرئيسية">🏠</a>
+                </div>
+                <div class="result-summary">
+                    <div class="score-card">
+                        <h3>النتيجة النهائية</h3>
+                        <div class="score-display">
+                            <span id="final-score" class="score">0</span>
+                            <span class="score-total">/ 100</span>
+                        </div>
+                        <p id="motivation-message" class="motivation-message"></p>
+                    </div>
+
+                    <div class="result-details">
+                        <h4>تفاصيل الإجابات:</h4>
+                        <div id="answer-breakdown" class="answer-breakdown">
+                            <!-- سيتم ملء التفاصيل ديناميكياً -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="restart-exam" class="btn btn-primary">إعادة الاختبار</button>
+                    <button id="home-page" class="btn btn-secondary">العودة للصفحة الرئيسية</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script2.js"></script>
+</body>
+
+</html>
